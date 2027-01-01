@@ -13,8 +13,10 @@ export const site = {
   ],
   contact: {
     address: "Address to be updated",
-    email: "Email to be updated",
-    phone: "Phone to be updated",
+    email: "jeevansurgicalinstruments@gmail.com",
+    emailHref: "mailto:jeevansurgicalinstruments@gmail.com",
+    phone: "0307 1870101",
+    phoneHref: "tel:+923071870101",
     hours: "Business hours to be updated",
   },
   whatsapp: {

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Jeevan Surgical Instruments for company and product enquiries. Use the enquiry form or WhatsApp +92 306 6629656.",
+    "Contact Jeevan Surgical Instruments for company and product enquiries. Email jeevansurgicalinstruments@gmail.com, call 0307 1870101, or WhatsApp +92 306 6629656.",
 };
 
 export default function ContactPage() {
@@ -30,25 +30,50 @@ export default function ContactPage() {
               Contact details
             </h2>
             <p className="mt-4 text-muted">
-              Message JSI on WhatsApp for product and company enquiries. Official
-              address, email and telephone details will appear here once they are
+              Message JSI on WhatsApp, email or telephone for product and company
+              enquiries. The official address will appear here once it is
               confirmed.
             </p>
 
             <dl className="mt-8 space-y-5">
-              {[
-                ["Address", site.contact.address],
-                ["Email", site.contact.email],
-                ["Phone", site.contact.phone],
-                ["Hours", site.contact.hours],
-              ].map(([label, value]) => (
-                <div key={label} className="border-b border-line pb-4">
-                  <dt className="text-xs font-bold tracking-[0.16em] text-teal uppercase">
-                    {label}
-                  </dt>
-                  <dd className="mt-1 text-navy">{value}</dd>
-                </div>
-              ))}
+              <div className="border-b border-line pb-4">
+                <dt className="text-xs font-bold tracking-[0.16em] text-teal uppercase">
+                  Address
+                </dt>
+                <dd className="mt-1 text-navy">{site.contact.address}</dd>
+              </div>
+              <div className="border-b border-line pb-4">
+                <dt className="text-xs font-bold tracking-[0.16em] text-teal uppercase">
+                  Email
+                </dt>
+                <dd className="mt-1">
+                  <a
+                    href={site.contact.emailHref}
+                    className="text-navy transition-colors hover:text-teal"
+                  >
+                    {site.contact.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="border-b border-line pb-4">
+                <dt className="text-xs font-bold tracking-[0.16em] text-teal uppercase">
+                  Phone
+                </dt>
+                <dd className="mt-1">
+                  <a
+                    href={site.contact.phoneHref}
+                    className="text-navy transition-colors hover:text-teal"
+                  >
+                    {site.contact.phone}
+                  </a>
+                </dd>
+              </div>
+              <div className="border-b border-line pb-4">
+                <dt className="text-xs font-bold tracking-[0.16em] text-teal uppercase">
+                  Hours
+                </dt>
+                <dd className="mt-1 text-navy">{site.contact.hours}</dd>
+              </div>
               <div className="border-b border-line pb-4">
                 <dt className="text-xs font-bold tracking-[0.16em] text-teal uppercase">
                   WhatsApp
@@ -67,12 +92,15 @@ export default function ContactPage() {
             </dl>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-line bg-ice px-4 py-4 transition-colors hover:border-teal">
+              <a
+                href={site.contact.emailHref}
+                className="rounded-xl border border-line bg-ice px-4 py-4 transition-colors hover:border-teal"
+              >
                 <p className="text-xs font-bold tracking-[0.14em] text-teal uppercase">
                   Email
                 </p>
-                <p className="mt-2 text-sm text-navy">Email address to be updated</p>
-              </div>
+                <p className="mt-2 text-sm text-navy">{site.contact.email}</p>
+              </a>
               <a
                 href={site.whatsapp.href}
                 target="_blank"

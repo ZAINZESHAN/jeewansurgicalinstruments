@@ -66,8 +66,16 @@ export function Footer() {
           </h2>
           <ul className="mt-5 space-y-3 text-white/78">
             <li>{site.contact.address}</li>
-            <li>{site.contact.email}</li>
-            <li>{site.contact.phone}</li>
+            <li>
+              <a href={site.contact.emailHref} className="footer-link">
+                {site.contact.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.contact.phoneHref} className="footer-link">
+                {site.contact.phone}
+              </a>
+            </li>
             <li>
               <a
                 href={site.whatsapp.href}
